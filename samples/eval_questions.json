@@ -1,0 +1,12 @@
+[
+  {"q": "What was total revenue in 2026?", "page": 3, "expect": "18.4"},
+  {"q": "How much did net profit grow?", "page": 3, "expect": "33%"},
+  {"q": "What dividend per share did the board recommend?", "page": 2, "expect": "4.50"},
+  {"q": "What is the non-performing loan ratio?", "page": 4, "expect": "5.8%"},
+  {"q": "What is the Tier 1 capital ratio?", "page": 5, "expect": "14.2%"},
+  {"q": "What revenue growth does management expect next year?", "page": 6, "expect": "15%"},
+  {"q": "How many active users does the company have?", "page": 2, "expect": "1.2 million"},
+  {"q": "What was the cost-to-income ratio?", "page": 3, "expect": "48%"},
+  {"q": "How much was invested in cyber security?", "page": 4, "expect": "600 million"},
+  {"q": "What is the liquidity coverage ratio?", "page": 5, "expect": "182%"}
+]
