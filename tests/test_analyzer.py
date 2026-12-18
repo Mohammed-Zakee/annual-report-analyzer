@@ -36,3 +36,25 @@ def test_extractive_answers_cite_pages():
 def test_unknown_question_says_so():
     qa = ReportQA.from_pdf(PDF, use_llm=False)
     assert "don't say" in qa.ask("zebra quantum telescope").text
+
+
+def test_briefing_answers_come_from_the_right_section():
+    from analyzer.qa import summary
+    qa = ReportQA.from_pdf(PDF, use_llm=False)
+    answers = dict(summary(qa))
+    outlook = answers["What does management expect for next year?"]
+    assert outlook.pages == [6] and "2027" in outlook.text
+    risks = answers["What are the main risks the company highlights?"]
+    assert risks.pages == [4] and "credit risk" in risks.text
+
+
+def test_headings_are_not_glued_to_sentences():
+    chunks = chunk_pages(read_pages(PDF))
+    outlook = next(c for c in chunks if c.page == 6)
+    assert outlook.text.startswith("Outlook. Management expects")
+
+
+def test_light_stemming_matches_plural_and_verb_forms():
+    from analyzer.retrieve import tokenize
+    assert tokenize("Management expects risks") == tokenize("management expect risk")
+    assert tokenize("14.2% ratio") == ["14.2", "ratio"]

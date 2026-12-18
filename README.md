@@ -1,5 +1,7 @@
 # Annual Report Analyzer: Chat with a Company's Annual Report
 
+[![Tests](https://github.com/Mohammed-Zakee/annual-report-analyzer/actions/workflows/tests.yml/badge.svg)](https://github.com/Mohammed-Zakee/annual-report-analyzer/actions/workflows/tests.yml)
+
 Upload an annual report PDF and ask questions in plain English: *"What was net profit and how did it change?"* or *"What are the main risks?"*. **Every answer cites the page it came from**, so you can check it in seconds.
 
 It's a compact **retrieval-augmented generation (RAG)** system built for financial documents, with a measurable evaluation set and an offline mode that needs no API key.

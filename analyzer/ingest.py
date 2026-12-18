@@ -25,11 +25,28 @@ def clean(text: str) -> str:
     return re.sub(r"\n{2,}", "\n", text).strip()
 
 
+def _mark_headings(text: str) -> str:
+    """Turn short title lines ("Outlook", "Risk Management") into their own sentence.
+
+    PDF text has no punctuation after headings, so without this the heading is glued
+    onto the first sentence of the section ("Outlook Management expects ...").
+    """
+    out, prev_ended = [], True
+    for line in text.split("\n"):
+        s = line.strip()
+        words = s.split()
+        is_heading = (prev_ended and 0 < len(words) <= 8 and s[0].isupper()
+                      and not re.search(r"[.!?:;,]$", s))
+        out.append(s + "." if is_heading else s)
+        prev_ended = bool(re.search(r"[.!?:]$", out[-1])) or is_heading
+    return "\n".join(out)
+
+
 def chunk_pages(pages: list[str], size: int = 700, overlap_sentences: int = 1) -> list[Chunk]:
     """Sentence-aligned chunks that never cross a page, so every chunk has one page to cite."""
     chunks, cid = [], 0
     for pno, raw in enumerate(pages, start=1):
-        text = clean(raw).replace("\n", " ")
+        text = _mark_headings(clean(raw)).replace("\n", " ")
         sents = [s for s in re.split(r"(?<=[.!?])\s+(?=[A-Z0-9])", text) if s.strip()]
         cur: list[str] = []
         for s in sents:

@@ -12,7 +12,7 @@ import re
 from dataclasses import dataclass, field
 
 from .ingest import Chunk, chunk_pages, read_pages
-from .retrieve import BM25, tokenize
+from .retrieve import BM25, expand_query, tokenize
 
 SYSTEM = """You are a financial analyst assistant answering questions about one company's annual report.
 Answer ONLY from the passages provided. Cite the page for every fact like [p. 7].
@@ -63,10 +63,12 @@ class ReportQA:
 
     @staticmethod
     def _extractive(question, ctx, n=2):
-        q = set(tokenize(question))
+        q = set(tokenize(expand_query(question)))
         scored = []
         for c in ctx:
             for s in re.split(r"(?<=[.!?])\s+", c.text):
+                if len(s.split()) < 4:  # skip headings and fragments
+                    continue
                 overlap = len(q & set(tokenize(s)))
                 if overlap:
                     scored.append((overlap + 0.5 * bool(re.search(r"\d", s)), s.strip(), c.page))
